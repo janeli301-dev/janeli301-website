@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatzeroth Befehle · JaneLI301</title>
+<meta name="description" content="Alle Befehle für Chatzeroth, das Twitch-Chat-Spiel bei JaneLI301.">
+<style>
+  /* Eine Welt: dunkles Tooltip-Blau mit Gold, wie ein WoW-Tooltip. Keine externen Schriften (Datenschutz). */
+  :root {
+    --grund: #0e1424;
+    --flaeche: #151d33;
+    --rand: #2e3a5c;
+    --text: #e8e4d8;
+    --leise: #a8b0c4;
+    --gold: #f0c35a;
+    --ally: #5b8cff;
+    --horde: #ff6b5b;
+    --display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--grund); color: var(--text); font: 16px/1.5 var(--body); }
+  a { color: var(--gold); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 16px 56px; display: grid; gap: 22px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+  .nav a { color: var(--leise); text-decoration: none; }
+  .nav a:hover { color: var(--gold); }
+
+  header { display: grid; gap: 6px; }
+  h1 { font-family: var(--display); color: var(--gold); font-size: clamp(28px, 5vw, 42px); margin: 0; letter-spacing: .02em; text-wrap: balance; }
+  .unter { color: var(--leise); margin: 0; max-width: 65ch; }
+  .start { background: linear-gradient(90deg, rgba(240,195,90,.14), transparent 70%); border: 1px solid rgba(240,195,90,.45); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+  .start b { color: var(--gold); }
+
+  .suche { position: sticky; top: 0; z-index: 2; background: var(--grund); padding: 8px 0; }
+  .suche label { position: absolute; left: -9999px; }
+  .suche input { width: 100%; font: inherit; color: var(--text); background: var(--flaeche); border: 1px solid var(--rand); border-radius: 8px; padding: 11px 14px; }
+  .suche input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .leer { color: var(--leise); display: none; }
+
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+  section { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px; padding: 16px 16px 12px; display: grid; gap: 10px; }
+  h2 { font-family: var(--display); font-size: 19px; color: var(--gold); margin: 0; text-wrap: balance; }
+  .info { color: var(--leise); font-size: 14px; margin: 0; }
+  dl { margin: 0; display: grid; gap: 9px; }
+  .bef { display: grid; gap: 1px; }
+  code { font: 600 0.92em ui-monospace, "Cascadia Mono", Consolas, monospace; color: #fff; background: #0b1020; border-radius: 4px; padding: 1px 5px; }
+  dt code { font: 600 15px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #fff; background: #0b1020; border: 1px solid var(--rand); border-radius: 5px; padding: 2px 7px; display: inline-block; }
+  dd { margin: 0; color: var(--text); font-size: 15px; }
+  dd small { color: var(--leise); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--rand); vertical-align: top; }
+  th { color: var(--leise); font-weight: 600; }
+  .tab { overflow-x: auto; }
+  .a { color: var(--ally); font-weight: 700; } .h { color: var(--horde); font-weight: 700; }
+  .q0 { color: #e6e6e6; } .q1 { color: #1eff00; } .q2 { color: #3d9bff; } .q3 { color: #b65cff; } .q4 { color: #ff8000; }
+  .seltenheit { display: flex; flex-wrap: wrap; gap: 6px 14px; font-weight: 700; font-size: 14px; }
+  footer { color: var(--leise); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  footer a { color: var(--leise); }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a href="/">← janeli301.de</a><a href="/chatzeroth/rezepte.html">Rezepte</a></nav>
+  <header>
+    <h1>Chatzeroth Befehle</h1>
+    <p class="unter">Mein Twitch-Chat-Spiel bei JaneLI301: Held erstellen, Azeroth erkunden, leveln bis 60, Duelle, Dungeons und Beute. Alle Befehle schreibst du einfach in den Twitch-Chat.</p>
+    <div class="start"><span><b>Neu hier?</b> Schreib <code>!start gnom magier</code> (oder dein Wunsch-Volk und deine Klasse), dann alle paar Minuten <code>!erkunden</code>. Mehr brauchst du am Anfang nicht.</span></div>
+  </header>
+
+  <div class="suche">
+    <label for="such">Befehl suchen</label>
+    <input id="such" type="search" placeholder="Befehl suchen, zum Beispiel duell, beute oder lagerfeuer" autocomplete="off">
+  </div>
+  <p class="leer" id="leer">Dazu gibt es keinen Befehl. Probier ein anderes Wort.</p>
+
+  <div class="raster">
+
+    <section data-tags="start held volk klasse erstellen">
+      <h2>Held erstellen</h2>
+      <dl>
+        <div class="bef"><dt><code>!start &lt;volk&gt; &lt;klasse&gt;</code></dt><dd>Erstellt deinen Helden, zum Beispiel <code>!start orc schamane</code>.</dd></div>
+      </dl>
+      <div class="tab">
+        <table>
+          <tr><th>Volk</th><th>Klassen in Forever</th></tr>
+          <tr><td class="a">Mensch</td><td>Krieger, Paladin, Schurke, Priester, Magier, Hexenmeister, Jäger</td></tr>
+          <tr><td class="a">Zwerg</td><td>Krieger, Paladin, Jäger, Schurke, Priester, Schamane</td></tr>
+          <tr><td class="a">Nachtelf</td><td>Krieger, Jäger, Schurke, Priester, Druide</td></tr>
+          <tr><td class="a">Gnom</td><td>Krieger, Schurke, Magier, Hexenmeister, Priester</td></tr>
+          <tr><td class="h">Orc</td><td>Krieger, Jäger, Schurke, Schamane, Hexenmeister, Magier</td></tr>
+          <tr><td class="h">Tauren</td><td>Krieger, Jäger, Schamane, Druide</td></tr>
+          <tr><td class="h">Troll</td><td>Krieger, Jäger, Schurke, Priester, Schamane, Magier, Hexenmeister</td></tr>
+          <tr><td class="h">Untoter</td><td>Krieger, Schurke, Priester, Magier, Hexenmeister, Paladin</td></tr>
+          <tr><td>Skyborne</td><td>Krieger, Jäger, Schurke, Druide · als <span class="a">Allianz</span> Magier · als <span class="h">Horde</span> Schamane</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section data-tags="twink twinks zweiter held wechseln helden alt">
+      <h2>Twinks 🌱</h2>
+      <dl>
+        <div class="bef"><dt><code>!twink &lt;volk&gt; &lt;klasse&gt;</code></dt><dd>Startet deinen zweiten Helden, sobald dein Hauptheld Stufe 60 hat. Twinks bekommen +25 % XP. Hardcore und die andere Fraktion sind erlaubt.</dd></div>
+        <div class="bef"><dt><code>!wechseln</code></dt><dd>Wechselt zwischen Hauptheld und Twink. Höchstens alle 30 Minuten, nicht im Dungeon, im Duell oder während eines Events.</dd></div>
+        <div class="bef"><dt><code>!helden</code></dt><dd>Zeigt beide Helden und wer gerade spielt.</dd></div>
+        <div class="bef"><dt><code>!geben twink 50</code> · <code>!geben haupt 50</code></dt><dd>Gold zwischen deinen eigenen Helden, ohne Postgebühr und ohne Tageslimit.</dd></div>
+      </dl>
+      <p class="info">Jeder Held hat seine eigene Stufe, Gold, Ausrüstung, Berufe, Taschen, Titel und Marken. Lose und Türchen gehören dir als Person. Die Erkunden-Wartezeit gilt für beide Helden zusammen. Im Chat steht beim Twink ein 🌱 hinter dem Namen.</p>
+    </section>
+
+    <section data-tags="erkunden char gebiete reisen xp gold level">
+      <h2>Unterwegs in Azeroth</h2>
+      <dl>
+        <div class="bef"><dt><code>!erkunden</code></dt><dd>Ein Abenteuer in deinem Gebiet: XP und Gold. Geht alle 4 bis 6 Minuten. <small>Das Ergebnis siehst du im Overlay im Stream.</small></dd></div>
+        <div class="bef"><dt><code>!char</code></dt><dd>Zeigt Stufe, XP, Gold, Gebiet und aktive Buffs.</dd></div>
+        <div class="bef"><dt><code>!titel</code> · <code>!titel &lt;name&gt;</code></dt><dd>Zeigt alle deine Titel. Mit Namen wählst du, welcher vor deinem Namen steht, mit <code>!titel aus</code> zeigst du keinen. Wandertitel wie Lachskönig gehören dir nur, solange du sie hältst.</dd></div>
+        <div class="bef"><dt><code>!gebiete</code></dt><dd>Welche Gebiete zu deiner Stufe passen. Bist du zu hoch für dein Gebiet, gibt es nur halbe XP.</dd></div>
+        <div class="bef"><dt><code>!reisen &lt;gebiet&gt;</code></dt><dd>Wechselt in ein anderes Gebiet, zum Beispiel <code>!reisen westfall</code>.</dd></div>
+      </dl>
+    </section>
+
+    <section data-tags="klasse geheimnis geheimnisse fähigkeit">
+      <h2>Klassen-Geheimnisse</h2>
+      <p class="info">🔮 Jede Klasse hat ein Geheimnis. Wer fleißig erkundet, lernt es vielleicht eines Tages, ab Stufe 10. Was es ist? Findet es heraus…</p>
+    </section>
+
+    <section data-tags="berufe beruf lehrer handwerk rezepte">
+      <h2>Berufe</h2>
+      <p class="info">🎓 Ab Stufe 10 sind in Azeroth Lehrer unterwegs: Kräuterkundige, Schmiede, Alchemisten und noch einige mehr. Wer beim Erkunden einem begegnet, kann mit <code>!lernen</code> einen Beruf lernen. Zwei Hauptberufe gehen, Kochen und Erste Hilfe kommen obendrauf.</p>
+      <dl>
+        <div class="bef"><dt><code>!berufe</code></dt><dd>Zeigt deine Berufe.</dd></div>
+        <div class="bef"><dt><code>!taschen</code></dt><dd>Dein gesammeltes Material und alles, was du hergestellt hast. Kräuter, Erz und Leder findest du beim Erkunden nur mit dem passenden Sammelberuf, Stoff findet jeder. Jedes Gebiet hat eigenes Material.</dd></div>
+        <div class="bef"><dt><code>!rezepte</code></dt><dd>Deine Rezepte. Neue findest du beim Erkunden und in Dungeons.</dd></div>
+        <div class="bef"><dt><code>!herstellen</code> · <code>!herstellen &lt;rezept&gt; &lt;anzahl&gt;</code></dt><dd>Ohne Rezept: zeigt, wofür dein Material gerade reicht. Mit Rezept: stellt es her. Ausrüstung legst du sofort an.</dd></div>
+        <div class="bef"><dt><code>!benutzen &lt;name&gt;</code></dt><dd>Trinkt, isst oder nutzt etwas aus der Tasche (z. B. Elixiere für mehr XP). Heiltränke, Verbände, Wetzsteine und Bomben wirken von selbst.</dd></div>
+        <div class="bef"><dt><code>!schicken @name &lt;material&gt; &lt;anzahl&gt;</code></dt><dd>Schickt Material an einen anderen Helden.</dd></div>
+      </dl>
+      <p class="info">So geht es: beim Erkunden sammeln → <code>!taschen</code> → <code>!herstellen</code> → <code>!benutzen</code>. Alle Rezepte mit Zutaten und Wirkung: <a href="/chatzeroth/rezepte.html">Rezeptliste</a>.</p>
+    </section>
+
+    <section data-tags="duell pvp kampf annehmen ablehnen gold tod">
+      <h2>Duelle</h2>
+      <dl>
+        <div class="bef"><dt><code>!duell @name</code></dt><dd>Fordert jemanden heraus. Mit Goldeinsatz: <code>!duell @name 50</code> (höchstens 100 Gold).</dd></div>
+        <div class="bef"><dt><code>!annehmen</code> · <code>!ablehnen</code></dt><dd>Antwort auf eine Herausforderung, innerhalb von 60 Sekunden.</dd></div>
+        <div class="bef"><dt><code>!duell @name tod</code></dt><dd>Duell auf Leben und Tod. Nur wenn beide Hardcore spielen. Der Verlierer stirbt endgültig.</dd></div>
+      </dl>
+      <p class="info">Der Sieger bekommt 15 XP und den Einsatz. Stufe und Waffe zählen mit. Nach einem angenommenen Duell wartest du 5 Minuten bis zur nächsten Herausforderung. Lehnt jemand ab oder reagiert nicht, kannst du sofort jemand anderen fordern. Dieselbe Person erst nach 5 Minuten wieder. Wer im Dungeon ist, kann nicht duellieren. Manchmal platzt etwas ins Duell, zum Beispiel ein Wildschwein. Das ist nur Spaß und ändert nichts am Ergebnis.</p>
+    </section>
+
+    <section data-tags="dungeon raid beitreten gruppe boss">
+      <h2>Dungeons und Raids</h2>
+      <dl>
+        <div class="bef"><dt><code>!beitreten</code></dt><dd>Geht mit, wenn Jane einen Dungeon oder Raid startet. Die Anmeldung ist 2 Minuten offen (Raid 3 Minuten), der Kasten im Overlay zeigt den Countdown.</dd></div>
+      </dl>
+      <p class="info">Du brauchst die Mindeststufe des Dungeons. Die Gruppe kämpft sich automatisch von Boss zu Boss, im Chat siehst du, wer gerade angegriffen wird. Ein Wipe wird einmal wiederholt. Volle Belohnung bis 5 Stufen über der Mindeststufe, halbe bis 10, darüber nichts. Während des Dungeons kannst du nicht erkunden und nicht duellieren.</p>
+      <p class="info">🧸 Neu für die Kleinen: <b>Die Kuschelhöhle von Goldhain</b>, der Kindergarten-Dungeon nur für Stufe 1 bis 9. Mit Kuschel-Murloc Blubbi, Erzieherin Kobolda Kerzenschein und dem gefürchteten Mittagsschlaf. Hier stirbt niemand, man muss höchstens in die Ecke. Wer sie schafft, findet mit 30 % Chance ein Spielzeug. Spielzeug wirkt nur bis Stufe 9, danach bleibt es als Erinnerung in der Sammlung.</p>
+    </section>
+
+    <section data-tags="lagerfeuer sitzen buff level up">
+      <h2>Lagerfeuer</h2>
+      <dl>
+        <div class="bef"><dt><code>!sitzen</code></dt><dd>Wenn Jane in WoW eine Stufe aufsteigt, brennt 2 Minuten lang ein Lagerfeuer. Setz dich dazu und hol dir einen zufälligen Buff für 20 Minuten.</dd></div>
+      </dl>
+      <div class="tab">
+        <table>
+          <tr><th>Buff</th><th>Wirkung</th></tr>
+          <tr><td>Wohlige Wärme</td><td>+25 % XP beim Erkunden</td></tr>
+          <tr><td>Geschichten am Feuer</td><td>Halbe Wartezeit beim Erkunden</td></tr>
+          <tr><td>Glücksfunke</td><td>Seltene Ereignisse doppelt so oft</td></tr>
+          <tr><td>Gegrilltes vom Spieß</td><td>Kein Pech beim Erkunden</td></tr>
+          <tr><td>Funkelnde Glut</td><td>Doppeltes Gold beim Erkunden</td></tr>
+          <tr><td>Funkenschutz</td><td>Kein Hardcore-Tod beim Erkunden (nur Hardcore)</td></tr>
+        </table>
+      </div>
+      <p class="info">Nach dem Hinsetzen kannst du 1 Minute nicht erkunden. Bei Janes Stufe 60 gibt es zwei Buffs.</p>
+    </section>
+
+    <section data-tags="angeln lachs fisch wettbewerb">
+      <h2>Ran an den Lachs</h2>
+      <dl>
+        <div class="bef"><dt><code>!angeln</code></dt><dd>Wirft die Angel aus, wenn Jane den Angelwettbewerb startet. Er dauert 10 Minuten, du kannst jede Minute angeln. Jeder Fang bringt 10 XP.</dd></div>
+      </dl>
+      <p class="info">Jeder Fisch hat eine Seltenheit und ein Gewicht, manchmal hängt auch nur Krempel am Haken. Es gibt zwei Preise: den dicksten Fisch und den seltensten Fang. Jeder Preis bringt 100 Gold und ein episches Teil: Begleiter Lachs Lutz oder die Goldene Angelrute. Jeder gewinnt höchstens einen Preis. Wer den dicksten Fisch fängt, trägt außerdem den Titel Lachskönig, bis ihn beim nächsten Wettbewerb jemand anderes übertrifft. Der Kasten im Overlay zeigt die aktuelle Führung.</p>
+    </section>
+
+    <section data-tags="advent adventskalender türchen tuerchen baum kugel lose verlosung weihnachten serie giveaway gewinnspiel">
+      <h2>Adventsbaum (1. bis 31. Dezember)</h2>
+      <dl>
+        <div class="bef"><dt><code>!türchen</code></dt><dd>Öffnet dein Türchen: einmal pro Stream, auch ohne Chatzeroth-Helden. Deine Kugel kommt an unseren gemeinsamen Baum, und du bekommst 1 Los für die Weihnachtsverlosung. Mit Helden hat deine Kugel deine Klassenfarbe, ohne Helden ist sie golden. Die Türchen gehen nach Datum: Türchen von Tagen ohne Stream öffnest du beim nächsten Stream automatisch mit, jedes mit eigener Kugel und eigenem Los. Manchmal steckt eine Überraschung im Türchen: Lebkuchen-Kraft, warme Socken, Glöckchen-Glück oder Wichtelgold. Am Nikolaus gibt es für jeden einen gefüllten Stiefel, an Heiligabend einen Weihnachtsschal und den Weihnachtsfrieden für alle.</dd></div>
+        <div class="bef"><dt><code>!lose</code></dt><dd>Zeigt deine Lose, deine Türchen und deine Serie.</dd></div>
+        <div class="bef"><dt><code>!einsetzen 3</code> · <code>!einsetzen alle</code></dt><dd>Wenn Jane einen Topf für einen Preis öffnet, setzt du so viele Lose ein, wie du willst. Eingesetzte Lose sind danach weg, egal wer gewinnt. Die anderen behältst du für spätere Preise. Wer schon einen großen Preis gewonnen hat, macht nur noch bei den kleinen mit. Bei der Ziehung musst du im Stream sein.</dd></div>
+        <div class="bef"><dt><code>!giveaway</code></dt><dd>Zeigt, was es gerade zu gewinnen gibt, und wie viele Lose schon im Topf liegen.</dd></div>
+        <div class="bef"><dt><code>!baum</code></dt><dd>Zeigt unseren Baum groß im Stream. Für Zuschauer einmal pro Stunde.</dd></div>
+      </dl>
+      <p class="info">Wer Stream für Stream dabei ist, baut eine Serie auf. Bei Serie 5, 10 und 15 gibt es je 2 Bonuslose. Einen verpassten Stream rettet einmal dein Schutzengel. Je mehr Kugeln alle zusammen aufhängen, desto schöner wird der Baum: Lichterkette, Lametta, Schleifen, Geschenke und Schnee. An Heiligabend leuchtet der Stern, und ab dem 25. Dezember liegt für jeden, der ein Türchen geöffnet hat, ein Geschenk unter dem Baum (einmal pro Person, bis Silvester). Wer genug Türchen öffnet, bekommt eine goldene Kugel an der Spitze und den Begleiter Weihnachtswichtel. Wie viele es braucht, zeigt <code>!lose</code>. Die Verlosung zieht Jane live im Stream.</p>
+    </section>
+
+    <section data-tags="winterhauch winter schnee schneemann opa winter">
+      <h2>Winterhauch (15. Dezember bis 2. Januar)</h2>
+      <p class="info">❄️ In dieser Zeit liegt Schnee in Chatzeroth: Beim Erkunden, in Duellen, beim Angeln, bei der Schatzsuche, in Dungeons und beim Gnome weitwerfen gibt es winterliche Erlebnisse und eigene Winterfische. Mit Glück findest du einen Schneemann als Begleiter, den es nur im Winterhauch gibt.</p>
+      <dl>
+        <div class="bef"><dt><code>!schneeball</code></dt><dd>Wirft einen Schneeball auf irgendwen, der mitmacht, wenn Jane eine Schneeballschlacht startet: 3 Minuten, alle 10 Sekunden ein Wurf. Wer getroffen wird, ist 15 Sekunden eingeschneit. Wer 3-mal getroffen wird, gerät in Schneemann-Raserei und begräbt bis zu 3 andere unter einer Lawine. Wer am meisten trifft, wird Schneeballkönig, bis jemand anderes die nächste Schlacht gewinnt. Alle Werfer bekommen heißen Kakao (+10 % XP).</dd></div>
+      </dl>
+    </section>
+
+    <section data-tags="handeln geben gold tauschen karten">
+      <h2>Handeln</h2>
+      <dl>
+        <div class="bef"><dt><code>!geben @name 50</code></dt><dd>Schickt Gold an einen anderen Helden. Ab Stufe 10, höchstens 100 Gold pro Tag, 10 % Postgebühr.</dd></div>
+        <div class="bef"><dt><code>!tauschen @name ass fünf</code></dt><dd>Bietet einen Tausch von Dunkelmondkarten an (nur während des Jahrmarkts). Der andere antwortet mit <code>!tauschen ja</code> oder <code>!tauschen nein</code>.</dd></div>
+      </dl>
+    </section>
+
+    <section data-tags="gnom gnome werfen weitwerfen rekord topf">
+      <h2>Gnome weitwerfen</h2>
+      <dl>
+        <div class="bef"><dt><code>!werfen</code></dt><dd>Wirft einen Gnom, wenn Jane den Wettbewerb startet. Er dauert 5 Minuten, du kannst jede Minute werfen. Jeder Wurf kostet 2 Gold und bringt 5 XP.</dd></div>
+        <div class="bef"><dt><code>!rekord</code></dt><dd>Zeigt den ewigen Rekord: wer, welcher Gnom und wie weit.</dd></div>
+      </dl>
+      <p class="info">Alle Würfe zahlen in einen Topf, und der weiteste Wurf gewinnt den ganzen Topf. Jeder Wurf hat einen eigenen Gnom mit lustigem Namen. Manchmal passiert unterwegs etwas: Der Gnom prallt von einem Kodo ab, zündet eine Rakete oder bleibt im Baum hängen. Höhere Stufen werfen ein kleines bisschen weiter. Wer den ewigen Rekord hält, trägt den Titel Gnomenkönig, bis ihn jemand übertrifft.</p>
+    </section>
+
+    <section data-tags="schatz schatzsuche graben pirat hinweis">
+      <h2>Schatzsuche</h2>
+      <dl>
+        <div class="bef"><dt><code>!graben &lt;ort&gt;</code></dt><dd>Rät, an welchem Ort die Truhe liegt, zum Beispiel <code>!graben späherkuppe</code>. Nur der genaue Ort gewinnt. Du kannst auch ein Gebiet nennen, zum Beispiel <code>!graben westfall</code>: Stimmt es, heißt es „Heiß!“. Einmal pro Hinweis, jedes Graben kostet 5 Gold. Mit einer Glücksschaufel vom Jahrmarkt ist es einmal gratis.</dd></div>
+      </dl>
+      <p class="info">Wenn Jane eine Schatzsuche startet, kommt alle 3 Minuten ein neuer Hinweis, insgesamt 5. Die Truhe liegt an einem bestimmten Ort, zum Beispiel einem Dorf, einer Mine oder einem Turm. Die Hinweise werden immer genauer: erst eine Stimmung oder Fährte zum Ort, dann ein Rätsel, dann zwei Hinweise auf das Gebiet und zum Schluss das Erkennungszeichen des Ortes. Wer zuerst das richtige Gebiet nennt, bekommt „Heiß!“ und das Gebiet erscheint im Overlay für alle. Gewonnen hat, wer den genauen Ort nennt. Das Spiel kennt über 200 Orte, deutsch und englisch, auch in den neuen Forever-Gebieten Zephras Isle, Riverglades (Flusslande), Shen'dralas und Berg Hyjal. Auch Orte ohne Schatz werden erkannt. In der Truhe ist per Zufall Gold, XP, ein Trank der Erkenntnis (+50 % XP beim Erkunden) oder ganz selten ein Reittier. Je früher du sie findest, desto besser der Inhalt.</p>
+    </section>
+
+    <section data-tags="jahrmarkt dunkelmond schießbude schiessbude schießen schiessen sayge kanone snack snacks händler haendler kaufen marken karten wappenrock">
+      <h2>Dunkelmond-Jahrmarkt</h2>
+      <p class="info">Einmal im Monat für eine Woche in Mulgore. An den Buden verdienst du Marken, beim Erkunden findest du Dunkelmondkarten. Was du an den Buden erlebst, steht im Chat und im Overlay. Der Kasten im Overlay zeigt die Resttage, den Meisterschützen des Tages und den Marken-König.</p>
+      <dl>
+        <div class="bef"><dt><code>!schießen</code></dt><dd>Wenn Jane die Schießbude öffnet (10 Minuten): einmal pro Minute 5 Schuss. Je mehr Treffer, desto mehr Marken (1 bis 4). 5 von 5 bringt eine Karte. Die meisten Treffer machen dich zum Meisterschützen: 5 Bonusmarken und der Titel.</dd></div>
+        <div class="bef"><dt><code>!sayge</code> · <code>!sayge a</code> · <code>!sayge b</code></dt><dd>Die Wahrsagerin stellt dir zwei Fragen, einmal pro Jahrmarkt. Deine Antworten entscheiden über 2 Stunden Segen: +10 % XP, +10 % Gold, doppelt so viele seltene Ereignisse oder 20 % kürzere Wartezeit. Dazu eine Prophezeiung.</dd></div>
+        <div class="bef"><dt><code>!kanone</code></dt><dd>Einmal pro Stunde quer über den Jahrmarkt. 8 Landeplätze, je 1 bis 2 Marken, manchmal eine Karte. Alle 8 geschafft: Titel „Menschliche Kanonenkugel“.</dd></div>
+        <div class="bef"><dt><code>!snacks</code> · <code>!snack &lt;name&gt;</code></dt><dd>Snacks für Gold, alle 30 Minuten einer.</dd></div>
+        <div class="bef"><dt><code>!händler</code> · <code>!kaufen &lt;ware&gt;</code></dt><dd>Der Markenhändler, zum Beispiel <code>!kaufen schaufel</code>.</dd></div>
+        <div class="bef"><dt><code>!marken</code></dt><dd>Deine Marken, Karten, dein Wappenrock und deine Titel.</dd></div>
+      </dl>
+      <div class="tab">
+        <table>
+          <tr><th>Snack</th><th>Gold</th><th>Wirkung</th></tr>
+          <tr><td>Hotdog</td><td>10</td><td>15 Min. +25 % XP beim Erkunden</td></tr>
+          <tr><td>Gebrannte Mandeln</td><td>15</td><td>Nächste Erkunden-Wartezeit halb so lang</td></tr>
+          <tr><td>Glückskeks</td><td>10</td><td>Ein Spruch und doppeltes Glück beim nächsten Erkunden</td></tr>
+          <tr><td>Feuerbrause</td><td>8</td><td>+3 im nächsten Duell</td></tr>
+          <tr><td>Riesenbrezel</td><td>5</td><td>+1 Treffer beim nächsten Schießen</td></tr>
+          <tr><td>Murloc am Spieß</td><td>1</td><td>Mrglglgl</td></tr>
+        </table>
+      </div>
+      <div class="tab">
+        <table>
+          <tr><th>Beim Händler</th><th>Marken</th></tr>
+          <tr><td>Fehlende Karte</td><td>30</td></tr>
+          <tr><td>Trank der Erkenntnis (30 Min. +50 % XP)</td><td>15</td></tr>
+          <tr><td>Ruhestein-Ladung (sofort wieder erkunden)</td><td>10</td></tr>
+          <tr><td>Glücksschaufel (einmal gratis graben)</td><td>8</td></tr>
+          <tr><td>Raketenstiefel (+10 m beim Gnome weitwerfen)</td><td>8</td></tr>
+          <tr><td>Zweiter Besuch bei Sayge</td><td>20</td></tr>
+          <tr><td>Titel „Liebling des Jahrmarkts“</td><td>50</td></tr>
+        </table>
+      </div>
+      <p class="info">🃏 Jeder Jahrmarkt bringt ein neues Deck mit 8 Karten (Ass bis Acht). Karten gibt es beim Erkunden während des Jahrmarkts, mit 5 von 5 in der Schießbude und manchmal aus der Kanone. Doppelte Karten werden zu Marken. Ein volles Deck hebt deinen Dunkelmond-Wappenrock um eine Stufe. Titel bei 3, 6 und 12 vollen Decks: Kartensammler, Kartenmeister, Herr des Dunkelmonds. Marken und Karten bleiben auch nach dem Jahrmarkt erhalten.</p>
+    </section>
+
+    <section data-tags="gasthaus lokalrunde prost gold runde">
+      <h2>Gasthaus</h2>
+      <dl>
+        <div class="bef"><dt><code>!lokalrunde &lt;getränk&gt;</code></dt><dd>Gibt für 200 Gold eine Runde für den ganzen Chat aus, zum Beispiel <code>!lokalrunde donnerbräu</code>. Ohne Getränk gibt es Hausbier.</dd></div>
+        <div class="bef"><dt><code>!getränke</code></dt><dd>Zeigt die Getränkekarte, mit und ohne Alkohol.</dd></div>
+        <div class="bef"><dt><code>!prost</code></dt><dd>Stößt auf den Spender an und holt dir 10 Minuten +10 % XP beim Erkunden. Nur wer anstößt, bekommt den Bonus.</dd></div>
+      </dl>
+      <p class="info">Eine Runde läuft 10 Minuten. Wer auf ein Getränk mit Alkohol anstößt, ist danach 15 Minuten beschwipst und erlebt beim Erkunden lustige Abenteuer, die Belohnung bleibt gleich. Bei <code>!char</code> steht, wie viele Runden du ausgegeben hast und wie oft auf dich angestoßen wurde.</p>
+    </section>
+
+    <section data-tags="beute loot beutel sammlung item ausrüstung reittier begleiter">
+      <h2>Beute</h2>
+      <dl>
+        <div class="bef"><dt><code>!beutel</code></dt><dd>Deine angelegten Teile und ihre Effekte.</dd></div>
+        <div class="bef"><dt><code>!sammlung</code></dt><dd>Wie viele Teile du gesammelt hast und dein bestes Stück.</dd></div>
+      </dl>
+      <div class="seltenheit"><span class="q0">Gewöhnlich</span><span class="q1">Selten</span><span class="q2">Rar</span><span class="q3">Episch</span><span class="q4">Legendär</span></div>
+      <div class="tab">
+        <table>
+          <tr><th>Platz</th><th>Effekt (je nach Seltenheit)</th></tr>
+          <tr><td>Waffe</td><td>+1 bis +10 im Duell</td></tr>
+          <tr><td>Rüstung</td><td>+0,5 bis +5 % Erfolg im Dungeon für die Gruppe</td></tr>
+          <tr><td>Schmuck</td><td>+2 bis +12 % XP beim Erkunden</td></tr>
+          <tr><td>Reittier</td><td>5 bis 45 Sekunden kürzere Wartezeit</td></tr>
+          <tr><td>Begleiter</td><td>+1 bis +6 Gold beim Erkunden</td></tr>
+          <tr><td>Dunkelmond-Wappenrock</td><td>Pro Stufe +1 Gold beim Erkunden und +1 Marke an jeder Jahrmarktsbude. Eine Stufe pro vollem Kartendeck.</td></tr>
+        </table>
+      </div>
+      <p class="info">Beute gibt es beim Erkunden (selten), in geschafften Dungeons (jeder Held mit 50 % Chance) und im Raid. Alle Funde aus einem Dungeon stehen gesammelt in einer Chat-Zeile. Das beste Teil pro Platz wird automatisch angelegt. Doppelte Teile werden für Gold verkauft.</p>
+    </section>
+
+    <section data-tags="fraktion allianz horde woche mvp segen sub bits">
+      <h2>Allianz gegen Horde</h2>
+      <dl>
+        <div class="bef"><dt><code>!fraktion</code></dt><dd>Der Wochenkampf: durchschnittliche XP pro aktivem Helden, dazu Sieger und MVPs der letzten Woche.</dd></div>
+        <div class="bef"><dt><code>!segen</code></dt><dd>Zeigt, ob der Segen der Könige gerade wirkt.</dd></div>
+      </dl>
+      <p class="info">Jede Woche gewinnt eine Fraktion: Alle aktiven Helden der Sieger bekommen 25 Gold, der beste Held jeder Seite wird Wochen-MVP. Aktiv ist, wer in der Woche mindestens 100 XP sammelt. Jedes Abo und jede Bits-Spende ab 100 lösen den Segen der Könige aus: 10 Minuten +50 % XP für alle.</p>
+    </section>
+
+    <section data-tags="hardcore friedhof tod legende">
+      <h2>Hardcore</h2>
+      <dl>
+        <div class="bef"><dt><code>!hardcore</code></dt><dd>Wechselt in den Hardcore-Modus, bestätigen mit <code>!hardcore ja</code>. +25 % XP, aber dein Held kann für immer sterben. Lässt sich nicht rückgängig machen.</dd></div>
+        <div class="bef"><dt><code>!friedhof</code></dt><dd>Die gefallenen Hardcore-Helden.</dd></div>
+      </dl>
+      <p class="info">Wer Stufe 60 im Hardcore-Modus überlebt, bekommt den Titel Legende.</p>
+    </section>
+
+    <section data-tags="top rangliste bestenliste sammler hc">
+      <h2>Ranglisten</h2>
+      <dl>
+        <div class="bef"><dt><code>!top</code></dt><dd>Die höchsten Helden.</dd></div>
+        <div class="bef"><dt><code>!top hc</code></dt><dd>Die besten Hardcore-Helden, gezählt nach Stufen seit dem Hardcore-Start.</dd></div>
+        <div class="bef"><dt><code>!top sammler</code></dt><dd>Die besten Beutesammler.</dd></div>
+      </dl>
+    </section>
+
+    <section data-tags="kanalpunkte ruhestein rastbonus schicksal heldentat punkte">
+      <h2>Kanalpunkte</h2>
+      <div class="tab">
+        <table>
+          <tr><th>Belohnung</th><th>Wirkung</th><th>Limit</th></tr>
+          <tr><td>Ruhestein</td><td>Sofort wieder erkunden</td><td>alle 30 Min., 3 pro Tag</td></tr>
+          <tr><td>Rastbonus</td><td>15 Min. +25 % XP beim Erkunden</td><td>1 pro Tag</td></tr>
+          <tr><td>Schicksal würfeln</td><td>Neues Volk und neue Klasse, Stufe bleibt. Gib Volk und Klasse beim Einlösen ein.</td><td>keins</td></tr>
+          <tr><td>Heldentat verkünden</td><td>Dein Held wird im Chat gefeiert</td><td>1 pro Tag</td></tr>
+        </table>
+      </div>
+      <p class="info">Geht etwas nicht, zum Beispiel ohne Helden oder zu früh, bekommst du die Punkte automatisch zurück.</p>
+    </section>
+
+    <section data-tags="hilfe chatzeroth">
+      <h2>Kurzhilfe im Chat</h2>
+      <dl>
+        <div class="bef"><dt><code>!chatzeroth</code></dt><dd>Die wichtigsten Befehle als Chatnachricht.</dd></div>
+        <div class="bef"><dt><code>!hilfe &lt;befehl&gt;</code></dt><dd>Erklärt einen einzelnen Befehl, zum Beispiel <code>!hilfe graben</code>. Ohne Befehl zeigt es alle Themen.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <footer><span>Chatzeroth läuft nur, wenn Jane live ist. Spielstände bleiben gespeichert.</span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+</div>
+<script>
+  // Suche: blendet Kapitel aus, in denen das Wort nicht vorkommt
+  const feld = document.getElementById("such");
+  const kapitel = Array.from(document.querySelectorAll(".raster section"));
+  const leer = document.getElementById("leer");
+  feld.addEventListener("input", () => {
+    const q = feld.value.trim().toLowerCase();
+    let treffer = 0;
+    kapitel.forEach(k => {
+      const passt = !q || (k.textContent + " " + (k.dataset.tags || "")).toLowerCase().includes(q);
+      k.hidden = !passt;
+      if (passt) treffer++;
+    });
+    leer.style.display = treffer ? "none" : "block";
+  });
+</script>
+</body>
+</html>
