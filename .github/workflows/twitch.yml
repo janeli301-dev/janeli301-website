@@ -1,0 +1,22 @@
+name: Twitch-Daten holen
+on:
+  schedule:
+    - cron: "23 4 * * *"   # täglich ca. 5:23 Uhr deutscher Zeit
+  workflow_dispatch: {}     # manuell: Actions > Twitch-Daten holen > Run workflow
+permissions:
+  contents: write
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/twitch_holen.py
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+      - name: Speichern, falls sich etwas geändert hat
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Twitch-Daten aktualisiert"
+          git push

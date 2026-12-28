@@ -1,0 +1,6 @@
+# Hinweisbox auf der Startseite.
+# Zeilen mit # werden nicht angezeigt. Erste Textzeile = Überschrift, weitere Zeilen = Text.
+# Links mit https:// werden automatisch klickbar. Keine Textzeile = keine Box.
+# Beispiel (ohne # davor):
+# Kleine Streampause
+# Vom 2. bis 9. Januar bin ich im Urlaub. Alte Streams findest du im Videoarchiv: https://www.twitch.tv/janeli301/videos
