@@ -15,7 +15,8 @@
     if(d.pause)h+='<li class="leer">Streampause bis '+esc(new Date(d.pause).toLocaleDateString('de-DE',tag))+'</li>';
     (d.plan||[]).slice(0,4).forEach(function(s){
       var t=new Date(s.start);
-      h+='<li'+(s.faellt_aus?' class="aus"':'')+'><time datetime="'+esc(s.start)+'">'+esc(t.toLocaleDateString('de-DE',tag))+' · '+esc(t.toLocaleTimeString('de-DE',uhr))+'</time><span>'+esc(s.titel||'Stream')+(s.kategorie?'<small>'+esc(s.kategorie)+'</small>':'')+'</span></li>';
+      var ti=(s.titel||'').trim()||'Stream',ka=(s.kategorie||'').trim();if(ka===ti)ka='';
+      h+='<li'+(s.faellt_aus?' class="aus"':'')+'><time datetime="'+esc(s.start)+'">'+esc(t.toLocaleDateString('de-DE',tag))+' · '+esc(t.toLocaleTimeString('de-DE',uhr))+'</time><span>'+esc(ti)+(ka?'<small>'+esc(ka)+'</small>':'')+'</span></li>';
     });
     if(h)plan.innerHTML=h;
     var c=d.clip;if(!c||!/^[\w-]+$/.test(c.id))return;
