@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; frame-src https://clips.twitch.tv; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chatzeroth Befehle · JaneLI301</title>
 <meta name="description" content="Alle Befehle für Chatzeroth, das Twitch-Chat-Spiel bei JaneLI301.">
@@ -201,7 +203,7 @@
       <p class="info">Wer Stream für Stream dabei ist, baut eine Serie auf. Bei Serie 5, 10 und 15 gibt es je 2 Bonuslose. Einen verpassten Stream rettet einmal dein Schutzengel. Je mehr Kugeln alle zusammen aufhängen, desto schöner wird der Baum: Lichterkette, Lametta, Schleifen, Geschenke und Schnee. An Heiligabend leuchtet der Stern, und ab dem 25. Dezember liegt für jeden, der ein Türchen geöffnet hat, ein Geschenk unter dem Baum (einmal pro Person, bis Silvester). Wer genug Türchen öffnet, bekommt eine goldene Kugel an der Spitze und den Begleiter Weihnachtswichtel. Wie viele es braucht, zeigt <code>!lose</code>. Die Verlosung zieht Jane live im Stream.</p>
     </section>
 
-    <section data-tags="winterhauch winter schnee schneemann opa winter">
+    <section data-tags="winterhauch winter schnee schneemann">
       <h2>Winterhauch (15. Dezember bis 2. Januar)</h2>
       <p class="info">❄️ In dieser Zeit liegt Schnee in Chatzeroth: Beim Erkunden, in Duellen, beim Angeln, bei der Schatzsuche, in Dungeons und beim Gnome weitwerfen gibt es winterliche Erlebnisse und eigene Winterfische. Mit Glück findest du einen Schneemann als Begleiter, den es nur im Winterhauch gibt.</p>
       <dl>
@@ -354,21 +356,6 @@
 
   <footer><span>Chatzeroth läuft nur, wenn Jane live ist. Spielstände bleiben gespeichert.</span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 </div>
-<script>
-  // Suche: blendet Kapitel aus, in denen das Wort nicht vorkommt
-  const feld = document.getElementById("such");
-  const kapitel = Array.from(document.querySelectorAll(".raster section"));
-  const leer = document.getElementById("leer");
-  feld.addEventListener("input", () => {
-    const q = feld.value.trim().toLowerCase();
-    let treffer = 0;
-    kapitel.forEach(k => {
-      const passt = !q || (k.textContent + " " + (k.dataset.tags || "")).toLowerCase().includes(q);
-      k.hidden = !passt;
-      if (passt) treffer++;
-    });
-    leer.style.display = treffer ? "none" : "block";
-  });
-</script>
+<script src="/chatzeroth/suche.js"></script>
 </body>
 </html>
