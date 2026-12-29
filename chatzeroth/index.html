@@ -136,13 +136,15 @@
       <p class="info">🎓 Ab Stufe 10 sind in Azeroth Lehrer unterwegs: Kräuterkundige, Schmiede, Alchemisten und noch einige mehr. Wer beim Erkunden einem begegnet, kann mit <code>!lernen</code> einen Beruf lernen. Zwei Hauptberufe gehen, Kochen und Erste Hilfe kommen obendrauf.</p>
       <dl>
         <div class="bef"><dt><code>!berufe</code></dt><dd>Zeigt deine Berufe.</dd></div>
-        <div class="bef"><dt><code>!taschen</code></dt><dd>Dein gesammeltes Material und alles, was du hergestellt hast. Kräuter, Erz und Leder findest du beim Erkunden nur mit dem passenden Sammelberuf, Stoff findet jeder. Jedes Gebiet hat eigenes Material.</dd></div>
+        <div class="bef"><dt><code>!tasche</code></dt><dd>Dein Material und alles, was du hergestellt hast. Kräuter, Erz und Leder findest du beim Erkunden nur mit dem passenden Sammelberuf, Stoff findet jeder. Die Tasche hat 16 Plätze (eine Sorte = ein Platz, egal wie viele). Taschen aus Schneiderei und Lederverarbeitung bringen bis zu 4 × mehr Platz.</dd></div>
         <div class="bef"><dt><code>!rezepte</code></dt><dd>Deine Rezepte. Neue findest du beim Erkunden und in Dungeons.</dd></div>
-        <div class="bef"><dt><code>!herstellen</code> · <code>!herstellen &lt;rezept&gt; &lt;anzahl&gt;</code></dt><dd>Ohne Rezept: zeigt, wofür dein Material gerade reicht. Mit Rezept: stellt es her. Ausrüstung legst du sofort an.</dd></div>
-        <div class="bef"><dt><code>!benutzen &lt;name&gt;</code></dt><dd>Trinkt, isst oder nutzt etwas aus der Tasche (z. B. Elixiere für mehr XP). Heiltränke, Verbände, Wetzsteine und Bomben wirken von selbst.</dd></div>
+        <div class="bef"><dt><code>!herstellen</code> · <code>!herstellen &lt;rezept&gt; &lt;anzahl&gt;</code></dt><dd>Ohne Rezept: zeigt, wofür dein Material gerade reicht. Mit Rezept: stellt es her. Hergestellte Ausrüstung bleibt dauerhaft und wirkt 20 % stärker als gefundene.</dd></div>
+        <div class="bef"><dt><code>!benutzen &lt;name&gt;</code></dt><dd>Trinkt, isst oder nutzt etwas aus der Tasche (z. B. Elixiere für mehr XP), wirkt auf Zeit. Heiltränke, Verbände, Wetzsteine und Bomben wirken von selbst.</dd></div>
+        <div class="bef"><dt><code>!verzaubern &lt;name&gt;</code></dt><dd>Bringt eine Verzauberung dauerhaft auf dein angelegtes Teil (Waffe, Brust, Füße, Hände oder Schultern). Sie bleibt am Gegenstand, auch wenn du ihn ablegst.</dd></div>
+        <div class="bef"><dt><code>!verkaufen &lt;material&gt; [anzahl]</code> · <code>!wegwerfen &lt;material&gt; [anzahl]</code></dt><dd>Schafft Platz in der Tasche. Der Händler zahlt 1 bis 8 Gold pro Stück, je nach Herkunft. Ohne Anzahl: alles.</dd></div>
         <div class="bef"><dt><code>!schicken @name &lt;material&gt; &lt;anzahl&gt;</code></dt><dd>Schickt Material an einen anderen Helden.</dd></div>
       </dl>
-      <p class="info">So geht es: beim Erkunden sammeln → <code>!taschen</code> → <code>!herstellen</code> → <code>!benutzen</code>. Alle Rezepte mit Zutaten und Wirkung: <a href="/chatzeroth/rezepte.html">Rezeptliste</a>.</p>
+      <p class="info">So geht es: beim Erkunden sammeln → <code>!tasche</code> → <code>!herstellen</code> → <code>!benutzen</code>, <code>!verzaubern</code> oder <code>!anlegen</code>. Alle Rezepte mit Zutaten und Wirkung: <a href="/chatzeroth/rezepte.html">Rezeptliste</a>.</p>
     </section>
 
     <section data-tags="duell pvp kampf annehmen ablehnen gold tod">
@@ -283,25 +285,31 @@
       <p class="info">Eine Runde läuft 10 Minuten. Wer auf ein Getränk mit Alkohol anstößt, ist danach 15 Minuten beschwipst und erlebt beim Erkunden lustige Abenteuer, die Belohnung bleibt gleich. Bei <code>!char</code> steht, wie viele Runden du ausgegeben hast und wie oft auf dich angestoßen wurde.</p>
     </section>
 
-    <section data-tags="beute loot beutel sammlung item ausrüstung reittier begleiter">
-      <h2>Beute</h2>
+    <section data-tags="beute loot beutel inventar anlegen sammlung item ausrüstung kopf schultern brust hände beine füße reittier begleiter">
+      <h2>Beute und Ausrüstung</h2>
       <dl>
-        <div class="bef"><dt><code>!beutel</code></dt><dd>Deine angelegten Teile und ihre Effekte.</dd></div>
+        <div class="bef"><dt><code>!inventar</code> · <code>!beutel</code></dt><dd>Was du trägst und was in deiner Tasche ist. <code>!inventar werte</code> zeigt alle Boni zusammen.</dd></div>
+        <div class="bef"><dt><code>!anlegen &lt;name&gt;</code></dt><dd>Legt ein Teil aus deiner Sammlung an oder hängt dir eine Tasche um. Gewählte und verzauberte Teile bleiben angelegt, auch wenn du Besseres findest. <code>!anlegen automatisch</code>: wieder immer das beste Teil.</dd></div>
         <div class="bef"><dt><code>!sammlung</code></dt><dd>Wie viele Teile du gesammelt hast und dein bestes Stück.</dd></div>
       </dl>
       <div class="seltenheit"><span class="q0">Gewöhnlich</span><span class="q1">Selten</span><span class="q2">Rar</span><span class="q3">Episch</span><span class="q4">Legendär</span></div>
       <div class="tab">
         <table>
           <tr><th>Platz</th><th>Effekt (je nach Seltenheit)</th></tr>
-          <tr><td>Waffe</td><td>+1 bis +10 im Duell</td></tr>
-          <tr><td>Rüstung</td><td>+0,5 bis +5 % Erfolg im Dungeon für die Gruppe</td></tr>
-          <tr><td>Schmuck</td><td>+2 bis +12 % XP beim Erkunden</td></tr>
-          <tr><td>Reittier</td><td>5 bis 45 Sekunden kürzere Wartezeit</td></tr>
-          <tr><td>Begleiter</td><td>+1 bis +6 Gold beim Erkunden</td></tr>
+          <tr><td>⚔️ Waffe</td><td>+1 bis +10 im Duell</td></tr>
+          <tr><td>🪖 Kopf</td><td>+1 bis +6 % XP beim Erkunden</td></tr>
+          <tr><td>🦺 Schultern</td><td>+1 bis +3 Gold beim Erkunden</td></tr>
+          <tr><td>🛡️ Brust</td><td>+0,4 bis +3 % Erfolg im Dungeon für die Gruppe</td></tr>
+          <tr><td>🧤 Hände</td><td>10 bis 40 % Chance auf 1 Material mehr beim Sammeln</td></tr>
+          <tr><td>👖 Beine</td><td>+0,3 bis +2 % Erfolg im Dungeon für die Gruppe</td></tr>
+          <tr><td>👢 Füße</td><td>3 bis 20 Sekunden kürzere Wartezeit</td></tr>
+          <tr><td>💍 Schmuck</td><td>+5 bis +30 % mehr seltene Ereignisse beim Erkunden</td></tr>
+          <tr><td>🐴 Reittier</td><td>5 bis 45 Sekunden kürzere Wartezeit</td></tr>
+          <tr><td>🐾 Begleiter</td><td>+1 bis +6 Gold beim Erkunden</td></tr>
           <tr><td>Dunkelmond-Wappenrock</td><td>Pro Stufe +1 Gold beim Erkunden und +1 Marke an jeder Jahrmarktsbude. Eine Stufe pro vollem Kartendeck.</td></tr>
         </table>
       </div>
-      <p class="info">Beute gibt es beim Erkunden (selten), in geschafften Dungeons (jeder Held mit 50 % Chance) und im Raid. Alle Funde aus einem Dungeon stehen gesammelt in einer Chat-Zeile. Das beste Teil pro Platz wird automatisch angelegt. Doppelte Teile werden für Gold verkauft.</p>
+      <p class="info">Beute gibt es beim Erkunden (selten), in geschafften Dungeons (jeder Held mit 50 % Chance) und im Raid. Alle Funde aus einem Dungeon stehen gesammelt in einer Chat-Zeile. Das beste Teil pro Platz wird automatisch angelegt. Doppelte Teile werden für Gold verkauft. Selbst hergestellte Ausrüstung (🔨) wirkt 20 % stärker.</p>
     </section>
 
     <section data-tags="fraktion allianz horde woche mvp segen sub bits">
