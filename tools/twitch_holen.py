@@ -26,7 +26,7 @@ def get(pfad, **p):
 uid = get("users", login=LOGIN)["data"][0]["id"]
 aus = {"plan": [], "pause": None, "clip": None}
 
-sch = (get("schedule", broadcaster_id=uid, first=6).get("data") or {})
+sch = (get("schedule", broadcaster_id=uid, first=20).get("data") or {})
 for s in sch.get("segments") or []:
     aus["plan"].append({"start": s["start_time"], "titel": s.get("title") or "",
                         "kategorie": (s.get("category") or {}).get("name") or "",
