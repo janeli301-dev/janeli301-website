@@ -2,7 +2,19 @@
  "plan": [
   {
    "start": "2026-12-29T16:00:00Z",
+   "titel": "Onyxia Pre Quests",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2026-12-29T16:00:00Z",
    "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": true
+  },
+  {
+   "start": "2026-12-31T07:00:00Z",
+   "titel": "Solo Goldfarm Rogue | Wie effektiv bin ich? & Raidvorbereitung",
    "kategorie": "World of Warcraft",
    "faellt_aus": false
   },
@@ -10,17 +22,29 @@
    "start": "2026-12-31T16:00:00Z",
    "titel": "World of Warcraft ",
    "kategorie": "World of Warcraft",
+   "faellt_aus": true
+  },
+  {
+   "start": "2027-01-01T07:00:00Z",
+   "titel": "Neujahr-Sstream mit FETTEM GIVEAWAY! ",
+   "kategorie": "World of Warcraft",
    "faellt_aus": false
   },
   {
    "start": "2027-01-01T14:00:00Z",
    "titel": "World of Warcraft ",
    "kategorie": "World of Warcraft",
-   "faellt_aus": false
+   "faellt_aus": true
   },
   {
    "start": "2027-01-02T07:00:00Z",
    "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": true
+  },
+  {
+   "start": "2027-01-02T07:00:00Z",
+   "titel": "Neujahr-Sstream mit FETTEM GIVEAWAY! ",
    "kategorie": "World of Warcraft",
    "faellt_aus": false
   },
@@ -28,10 +52,70 @@
    "start": "2027-01-03T07:00:00Z",
    "titel": "World of Warcraft ",
    "kategorie": "World of Warcraft",
+   "faellt_aus": true
+  },
+  {
+   "start": "2027-01-03T07:00:00Z",
+   "titel": "Neujahr-Sstream mit FETTEM GIVEAWAY! ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-04T14:00:00Z",
+   "titel": "Raidvorbereitung & 18 Uhr 20er Streamer Raid | Raidlead: Falgan",
+   "kategorie": "World of Warcraft",
    "faellt_aus": false
   },
   {
    "start": "2027-01-04T16:00:00Z",
+   "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": true
+  },
+  {
+   "start": "2027-01-05T15:00:00Z",
+   "titel": "Weekly | Lvln oder Gold farmen",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-05T16:00:00Z",
+   "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-06T13:00:00Z",
+   "titel": "Weeklys | Gold farmen | Leveln",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-07T16:00:00Z",
+   "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-08T14:00:00Z",
+   "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-09T07:00:00Z",
+   "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-10T07:00:00Z",
+   "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-11T16:00:00Z",
    "titel": "World of Warcraft ",
    "kategorie": "World of Warcraft",
    "faellt_aus": false
