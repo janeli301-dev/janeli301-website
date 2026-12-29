@@ -13,7 +13,13 @@
     var tag={weekday:'short',day:'2-digit',month:'2-digit',timeZone:'Europe/Berlin'},uhr={hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'};
     var plan=document.getElementById('plan'),h='';
     if(d.pause)h+='<li class="leer">Streampause bis '+esc(new Date(d.pause).toLocaleDateString('de-DE',tag))+'</li>';
-    (d.plan||[]).slice(0,4).forEach(function(s){
+    // Regeln: ausgesetzte Termine weg; gibt es an einem Tag einen Stream mit eigenem Titel, nur diese(n) zeigen.
+    var tagKey=function(s){return new Date(s.start).toLocaleDateString('de-DE',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/Berlin'})};
+    var standard=function(s){var t=(s.titel||'').trim().toLowerCase();return !t||t===(s.kategorie||'').trim().toLowerCase()||t==='world of warcraft'};
+    var aktiv=(d.plan||[]).filter(function(s){return !s.faellt_aus&&new Date(s.start).getTime()>Date.now()-4*3600e3});
+    var mitTitel={};aktiv.forEach(function(s){if(!standard(s))mitTitel[tagKey(s)]=true});
+    var liste=aktiv.filter(function(s){return !mitTitel[tagKey(s)]||!standard(s)}).sort(function(a,b){return a.start<b.start?-1:1});
+    liste.slice(0,4).forEach(function(s){
       var t=new Date(s.start);
       var ti=(s.titel||'').trim()||'Stream',ka=(s.kategorie||'').trim();if(ka===ti)ka='';
       h+='<li'+(s.faellt_aus?' class="aus"':'')+'><time datetime="'+esc(s.start)+'">'+esc(t.toLocaleDateString('de-DE',tag))+' · '+esc(t.toLocaleTimeString('de-DE',uhr))+'</time><span>'+esc(ti)+(ka?'<small>'+esc(ka)+'</small>':'')+'</span></li>';
