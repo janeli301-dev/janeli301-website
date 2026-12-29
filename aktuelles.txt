@@ -1,6 +1,10 @@
 # Hinweisbox auf der Startseite.
 # Zeilen mit # werden nicht angezeigt. Erste Textzeile = Überschrift, weitere Zeilen = Text.
 # Links mit https:// werden automatisch klickbar. Keine Textzeile = keine Box.
+# Optional: Zeile "bis: JJJJ-MM-TT" = Box verschwindet nach diesem Tag von selbst.
 # Beispiel (ohne # davor):
 # Kleine Streampause
 # Vom 2. bis 9. Januar bin ich im Urlaub. Alte Streams findest du im Videoarchiv: https://www.twitch.tv/janeli301/videos
+bis: 2027-01-05
+Neu in Chatzeroth: Ausrüstung und Inventar
+10 Ausrüstungsplätze, dauerhafte Verzauberungen und Taschen. Alles dazu: https://janeli301.de/chatzeroth/#neuigkeiten

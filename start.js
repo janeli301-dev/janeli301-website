@@ -4,6 +4,9 @@
   function links(t){return esc(t).replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" rel="noopener"><u>$1</u></a>')}
   fetch('/aktuelles.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){
     var z=t.split(/\r?\n/).filter(function(l){return l.trim()&&!/^\s*#/.test(l)});
+    var bis=z.filter(function(l){return /^bis:/i.test(l.trim())})[0];
+    z=z.filter(function(l){return !/^bis:/i.test(l.trim())});
+    if(bis){var d=new Date(bis.split(':')[1].trim()+'T23:59:59');if(!isNaN(d)&&Date.now()>d.getTime())return;}
     if(!z.length)return;
     document.getElementById('aktuelles-titel').textContent=z[0];
     document.getElementById('aktuelles-text').innerHTML=z.slice(1).map(links).join('<br>');

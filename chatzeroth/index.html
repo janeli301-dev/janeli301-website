@@ -58,6 +58,9 @@
   th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--rand); vertical-align: top; }
   th { color: var(--leise); font-weight: 600; }
   .tab { overflow-x: auto; }
+  .news { grid-column: 1 / -1; border-color: var(--gold); }
+  .news p, .news ul { margin: 0; }
+  .news ul { padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
   .a { color: var(--ally); font-weight: 700; } .h { color: var(--horde); font-weight: 700; }
   .q0 { color: #e6e6e6; } .q1 { color: #1eff00; } .q2 { color: #3d9bff; } .q3 { color: #b65cff; } .q4 { color: #ff8000; }
   .seltenheit { display: flex; flex-wrap: wrap; gap: 6px 14px; font-weight: 700; font-size: 14px; }
@@ -82,6 +85,19 @@
   <p class="leer" id="leer">Dazu gibt es keinen Befehl. Probier ein anderes Wort.</p>
 
   <div class="raster">
+
+    <section class="news" id="neuigkeiten" data-tags="neu news neuigkeiten update änderungen inventar">
+      <h2>Neuigkeiten</h2>
+      <p><b>29.12.2026: Großes Inventar-Update</b> ⚔️</p>
+      <ul>
+        <li><b>10 Ausrüstungsplätze:</b> Waffe, Kopf, Schultern, Brust, Hände, Beine, Füße, Schmuck, Reittier und Begleiter, jeder mit eigenem Bonus. Eure bisherigen Teile sind automatisch auf den passenden Platz gewandert.</li>
+        <li><b>Verzauberungen halten jetzt für immer:</b> <code>!verzaubern &lt;name&gt;</code> bringt sie dauerhaft auf euer Teil, und sie bleiben am Gegenstand.</li>
+        <li><b>Hergestellte Ausrüstung ist dauerhaft</b> und wirkt 20 % stärker als gefundene 🔨, auch Stiefel, Hüte und Hemden.</li>
+        <li><b>Neu:</b> <code>!inventar</code> zeigt, was ihr tragt und was in der Tasche ist. Mit <code>!anlegen</code> wählt ihr selbst, was ihr tragt.</li>
+        <li><b>Taschen:</b> 16 Plätze zum Start, mit Taschen aus Schneiderei und Lederverarbeitung bis zu 4 × mehr. Volle Tasche? <code>!verkaufen</code> oder <code>!wegwerfen</code>.</li>
+        <li><b>Buffs überstehen jetzt Neustarts.</b></li>
+      </ul>
+    </section>
 
     <section data-tags="start held volk klasse erstellen">
       <h2>Held erstellen</h2>
