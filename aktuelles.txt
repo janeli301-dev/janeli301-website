@@ -5,6 +5,6 @@
 # Beispiel (ohne # davor):
 # Kleine Streampause
 # Vom 2. bis 9. Januar bin ich im Urlaub. Alte Streams findest du im Videoarchiv: https://www.twitch.tv/janeli301/videos
-bis: 2027-01-05
-Neu in Chatzeroth: Ausrüstung und Inventar
-10 Ausrüstungsplätze, dauerhafte Verzauberungen und Taschen. Alles dazu: https://janeli301.de/chatzeroth/#neuigkeiten
+bis: 2027-01-09
+Neu in Chatzeroth: Geschenke und Spaß-Effekte 🎁
+Verschenkt Kekse, Schals und Glücksbringer mit !schenken und zaubert mit neuen Rezepten Seifenblasen, Konfetti und mehr ins Streambild. Am 4.1. kommen die Twinks. Alles dazu: https://janeli301.de/chatzeroth/#neuigkeiten
