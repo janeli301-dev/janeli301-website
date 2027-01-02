@@ -1,18 +1,6 @@
 {
  "plan": [
   {
-   "start": "2027-01-01T07:00:00Z",
-   "titel": "Neujahr-Stream mit FETTEM GIVEAWAY! ",
-   "kategorie": "World of Warcraft",
-   "faellt_aus": false
-  },
-  {
-   "start": "2027-01-01T14:00:00Z",
-   "titel": "World of Warcraft ",
-   "kategorie": "World of Warcraft",
-   "faellt_aus": true
-  },
-  {
    "start": "2027-01-02T07:00:00Z",
    "titel": "World of Warcraft ",
    "kategorie": "World of Warcraft",
@@ -116,6 +104,18 @@
   },
   {
    "start": "2027-01-16T07:00:00Z",
+   "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-17T07:00:00Z",
+   "titel": "World of Warcraft ",
+   "kategorie": "World of Warcraft",
+   "faellt_aus": false
+  },
+  {
+   "start": "2027-01-18T16:00:00Z",
    "titel": "World of Warcraft ",
    "kategorie": "World of Warcraft",
    "faellt_aus": false
